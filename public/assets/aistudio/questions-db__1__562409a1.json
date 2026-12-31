@@ -1,0 +1,1441 @@
+{
+ "version": 5,
+ "source": "Tech Quest – base technique multi-technologies",
+ "questions": [
+  {
+   "tech": "wc",
+   "t": "q",
+   "q": "Quel type de zone relie Expressway-C à Expressway-E ?",
+   "o": [
+    "Neighbor zone",
+    "Traversal Client / Traversal Server",
+    "DNS zone",
+    "Default zone"
+   ],
+   "a": 1,
+   "e": "C possède une zone Traversal Client et E une zone Traversal Server ; la connexion est initiée par C (sortante).",
+   "tags": "expressway,zones"
+  },
+  {
+   "tech": "wc",
+   "t": "pa",
+   "q": "Ordre d’un appel entrant depuis Internet vers une salle :",
+   "s": [
+    "Internet",
+    "Expressway-E",
+    "Search Rule vers la traversée",
+    "Expressway-C",
+    "CUCM",
+    "Endpoint"
+   ],
+   "e": "Le E reçoit, la traversée amène l’appel au C, qui le passe à CUCM puis à l’endpoint.",
+   "tags": "routage,expressway"
+  },
+  {
+   "tech": "wc",
+   "t": "tf",
+   "q": "Expressway-E peut être déployé avec deux interfaces réseau (dual NIC) pour séparer l’interne de l’externe.",
+   "a": true,
+   "e": "Le dual NIC place une interface côté DMZ et une côté externe ; un pare-feu contrôle les flux.",
+   "tags": "dmz"
+  },
+  {
+   "tech": "wc",
+   "t": "q",
+   "q": "Quel port est typique pour SIP sur TLS ?",
+   "o": [
+    "5060",
+    "5061",
+    "8443",
+    "389"
+   ],
+   "a": 1,
+   "e": "5060 = SIP en clair, 5061 = SIP chiffré (TLS).",
+   "tags": "sip,tls"
+  },
+  {
+   "tech": "wc",
+   "t": "q",
+   "q": "Que fait une Search Rule en mode « Alias pattern match » ?",
+   "o": [
+    "Compare l’alias appelé à un motif pour choisir la zone cible",
+    "Chiffre le média",
+    "Alloue la bande passante",
+    "Authentifie l’utilisateur"
+   ],
+   "a": 0,
+   "e": "Le motif (préfixe, suffixe, regex) décide si la règle s’applique ; la cible est une zone.",
+   "tags": "searchrules"
+  },
+  {
+   "tech": "wc",
+   "t": "tf",
+   "q": "Si plusieurs Search Rules correspondent, Expressway applique celle de plus haute valeur de priorité numérique.",
+   "a": false,
+   "e": "La valeur la plus basse est évaluée d’abord ; en mode Stop, la recherche s’arrête à la première correspondance.",
+   "tags": "searchrules"
+  },
+  {
+   "tech": "wc",
+   "t": "q",
+   "q": "Que signifie MRA ?",
+   "o": [
+    "Mobile and Remote Access",
+    "Media Routing Agent",
+    "Multi Region Admission",
+    "Management Reporting API"
+   ],
+   "a": 0,
+   "e": "MRA permet aux clients et endpoints hors site de s’enregistrer sur CUCM via Expressway, sans VPN.",
+   "tags": "mra"
+  },
+  {
+   "tech": "wc",
+   "t": "q",
+   "q": "Avec MRA, où s’enregistre un endpoint distant ?",
+   "o": [
+    "Directement sur Expressway-E",
+    "Sur CUCM, via Expressway-E puis Expressway-C",
+    "Sur le CUBE",
+    "Sur le TFTP seul"
+   ],
+   "a": 1,
+   "e": "E et C relaient le SIP : l’endpoint reste enregistré sur CUCM.",
+   "tags": "mra"
+  },
+  {
+   "tech": "wc",
+   "t": "tf",
+   "q": "BFCP gère le partage de contenu (présentation) pendant un appel vidéo.",
+   "a": true,
+   "e": "Binary Floor Control Protocol contrôle qui détient le flux « contenu » en plus de la voix et de la vidéo.",
+   "tags": "bfcp"
+  },
+  {
+   "tech": "wc",
+   "t": "q",
+   "q": "Quel protocole aide à traverser les NAT pour le média d’un appel externe ?",
+   "o": [
+    "ICE",
+    "TFTP",
+    "CDP",
+    "LLDP"
+   ],
+   "a": 0,
+   "e": "ICE (avec STUN/TURN) trouve un chemin média fonctionnel à travers les NAT.",
+   "tags": "ice,nat"
+  },
+  {
+   "tech": "wc",
+   "t": "dd",
+   "q": "Associe chaque élément à son rôle dans un appel B2B :",
+   "p": [
+    [
+     "Expressway-C",
+     "Initie la traversée vers le E"
+    ],
+    [
+     "Expressway-E",
+     "Reçoit les appels d’Internet"
+    ],
+    [
+     "CUCM",
+     "Routage interne et DN"
+    ],
+    [
+     "DNS SRV",
+     "Trouve le serveur SIP du domaine partenaire"
+    ]
+   ],
+   "e": "Chaque élément a un rôle distinct dans la chaîne.",
+   "tags": "b2b"
+  },
+  {
+   "tech": "wc",
+   "t": "q",
+   "q": "Quel codec vidéo est le plus universellement interopérable entre endpoints Cisco et tiers ?",
+   "o": [
+    "H.264",
+    "MPEG-1",
+    "MJPEG",
+    "VP6"
+   ],
+   "a": 0,
+   "e": "H.264 est le standard de fait en visioconférence SIP.",
+   "tags": "codec"
+  },
+  {
+   "tech": "tel",
+   "t": "q",
+   "q": "Quel accès a un téléphone dont le CSS ne contient que la partition &lt;None&gt; ?",
+   "o": [
+    "Seulement les numéros en partition &lt;None&gt;",
+    "Tous les numéros",
+    "Aucun appel entrant",
+    "Seulement l’extérieur"
+   ],
+   "a": 0,
+   "e": "Un CSS limite les partitions joignables ; &lt;None&gt; est la partition par défaut.",
+   "tags": "css"
+  },
+  {
+   "tech": "tel",
+   "t": "tf",
+   "q": "Dans CUCM, la partition s’applique à l’appelé et le CSS à l’appelant.",
+   "a": true,
+   "e": "Le CSS de l’appelant doit contenir la partition du DN ou du pattern appelé.",
+   "tags": "css,partition"
+  },
+  {
+   "tech": "tel",
+   "t": "q",
+   "q": "Dans un Route Pattern, que représente le joker « ! » ?",
+   "o": [
+    "Un nombre quelconque de chiffres",
+    "Exactement un chiffre",
+    "Un séparateur",
+    "Une pause"
+   ],
+   "a": 0,
+   "e": "X = un chiffre ; ! = une suite de chiffres de longueur quelconque.",
+   "tags": "pattern"
+  },
+  {
+   "tech": "tel",
+   "t": "tf",
+   "q": "Le format E.164 commence par « + » suivi de l’indicatif pays.",
+   "a": true,
+   "e": "Ex : +33478000000 ; format universel sans ambiguïté.",
+   "tags": "e164"
+  },
+  {
+   "tech": "tel",
+   "t": "q",
+   "q": "Pourquoi normaliser en E.164 sur un SME ?",
+   "o": [
+    "Plan de numérotation global sans conflit entre clusters",
+    "Économiser des licences",
+    "Chiffrer les appels",
+    "Activer DHCP"
+   ],
+   "a": 0,
+   "e": "Chaque cluster peut avoir des DN identiques ; E.164 rend les numéros uniques.",
+   "tags": "sme,e164"
+  },
+  {
+   "tech": "tel",
+   "t": "pa",
+   "q": "Appel entrant de l’opérateur vers un téléphone :",
+   "s": [
+    "Opérateur (ITSP)",
+    "CUBE",
+    "SME",
+    "CUCM du site",
+    "Téléphone"
+   ],
+   "e": "L’appel suit l’inverse du sortant : bordure, transit, cluster, ligne.",
+   "tags": "cube,sme"
+  },
+  {
+   "tech": "tel",
+   "t": "q",
+   "q": "Quel message SIP indique que l’appelé sonne ?",
+   "o": [
+    "180 Ringing",
+    "200 OK",
+    "404 Not Found",
+    "486 Busy Here"
+   ],
+   "a": 0,
+   "e": "180 = réponse provisoire ; 200 OK = décroché.",
+   "tags": "sip"
+  },
+  {
+   "tech": "tel",
+   "t": "q",
+   "q": "Un appel échoue en « 404 Not Found ». Cause la plus probable ?",
+   "o": [
+    "Numéro non routable (aucun pattern ou dial-peer)",
+    "Codec incompatible",
+    "Certificat expiré",
+    "Câble débranché"
+   ],
+   "a": 0,
+   "e": "CUCM ou CUBE ne trouve aucune destination pour le numéro.",
+   "tags": "sip,debug"
+  },
+  {
+   "tech": "tel",
+   "t": "q",
+   "q": "« 488 Not Acceptable Here » indique le plus souvent…",
+   "o": [
+    "Un échec de négociation SDP (codec/média)",
+    "Un numéro inexistant",
+    "Un occupé",
+    "Un échec DHCP"
+   ],
+   "a": 0,
+   "e": "Aucun codec commun n’a été trouvé dans l’offre SDP.",
+   "tags": "sdp,codec"
+  },
+  {
+   "tech": "tel",
+   "t": "tf",
+   "q": "Avec « media flow-through », le flux RTP passe par le CUBE.",
+   "a": true,
+   "e": "Le CUBE relaie le média (obligatoire pour transcoder ou masquer la topologie).",
+   "tags": "cube,rtp"
+  },
+  {
+   "tech": "tel",
+   "t": "q",
+   "q": "Dans un dial-peer sortant, quelle commande donne l’IP de l’opérateur ?",
+   "o": [
+    "session target ipv4:…",
+    "incoming called-number",
+    "codec g711alaw",
+    "voice-class"
+   ],
+   "a": 0,
+   "e": "session target désigne la destination SIP du dial-peer.",
+   "tags": "dialpeer"
+  },
+  {
+   "tech": "tel",
+   "t": "dd",
+   "q": "Associe le protocole à son usage :",
+   "p": [
+    [
+     "RTP",
+     "Transport audio/vidéo"
+    ],
+    [
+     "SIP",
+     "Signalisation de l’appel"
+    ],
+    [
+     "TFTP",
+     "Téléchargement des configs"
+    ],
+    [
+     "DHCP",
+     "Attribution IP + option 150"
+    ]
+   ],
+   "e": "Signalisation, média et provisioning sont séparés.",
+   "tags": "proto"
+  },
+  {
+   "tech": "tel",
+   "t": "tf",
+   "q": "Les Locations CUCM servent au contrôle d’admission d’appel (CAC).",
+   "a": true,
+   "e": "Elles limitent la bande passante des appels entre sites.",
+   "tags": "cac"
+  },
+  {
+   "tech": "tel",
+   "t": "q",
+   "q": "À quoi sert SRST ?",
+   "o": [
+    "Un routeur prend le relais des téléphones d’un site si le CUCM ou le WAN tombe",
+    "Distribuer les firmwares",
+    "Chiffrer SIP",
+    "Gérer la présence"
+   ],
+   "a": 0,
+   "e": "Survivable Remote Site Telephony garantit la téléphonie locale en cas de coupure.",
+   "tags": "srst"
+  },
+  {
+   "tech": "net",
+   "t": "q",
+   "q": "Quelle est la fonction d’un VLAN ?",
+   "o": [
+    "Segmenter un LAN en réseaux logiques",
+    "Chiffrer le trafic",
+    "Traduire les adresses",
+    "Attribuer les IP"
+   ],
+   "a": 0,
+   "e": "Un VLAN sépare logiquement des groupes d’équipements sur les mêmes switchs.",
+   "tags": "vlan"
+  },
+  {
+   "tech": "net",
+   "t": "q",
+   "q": "Quel protocole évite les boucles de niveau 2 ?",
+   "o": [
+    "STP",
+    "OSPF",
+    "DHCP",
+    "NAT"
+   ],
+   "a": 0,
+   "e": "Spanning Tree bloque les liens redondants pour casser les boucles.",
+   "tags": "stp"
+  },
+  {
+   "tech": "net",
+   "t": "q",
+   "q": "Dans un trunk 802.1Q, quel VLAN circule sans tag ?",
+   "o": [
+    "Le VLAN natif",
+    "Le VLAN voix",
+    "Le VLAN 4094",
+    "Aucun"
+   ],
+   "a": 0,
+   "e": "Le VLAN natif n’est pas étiqueté sur le trunk.",
+   "tags": "vlan,trunk"
+  },
+  {
+   "tech": "net",
+   "t": "tf",
+   "q": "OSPF est un protocole de routage externe entre opérateurs.",
+   "a": false,
+   "e": "OSPF est interne (IGP) ; BGP échange les routes entre opérateurs.",
+   "tags": "ospf,bgp"
+  },
+  {
+   "tech": "net",
+   "t": "q",
+   "q": "Combien d’hôtes utilisables dans un /27 ?",
+   "o": [
+    "30",
+    "32",
+    "62",
+    "14"
+   ],
+   "a": 0,
+   "e": "2^5 − 2 = 30.",
+   "tags": "ip"
+  },
+  {
+   "tech": "net",
+   "t": "q",
+   "q": "Quel est le rôle d’un serveur RADIUS ?",
+   "o": [
+    "Authentification centralisée",
+    "Attribution d’IP",
+    "Routage",
+    "Sauvegarde"
+   ],
+   "a": 0,
+   "e": "Il valide les identifiants des utilisateurs (802.1X, VPN…).",
+   "tags": "radius"
+  },
+  {
+   "tech": "net",
+   "t": "tf",
+   "q": "Un switch de couche 3 peut router entre VLAN.",
+   "a": true,
+   "e": "Il utilise des interfaces virtuelles (SVI) pour le routage inter-VLAN.",
+   "tags": "vlan,l3"
+  },
+  {
+   "tech": "net",
+   "t": "q",
+   "q": "Quel service traduit un nom de domaine en adresse IP ?",
+   "o": [
+    "DNS",
+    "DHCP",
+    "NTP",
+    "SNMP"
+   ],
+   "a": 0,
+   "e": "Le DNS résout les noms en adresses.",
+   "tags": "dns"
+  },
+  {
+   "tech": "net",
+   "t": "pa",
+   "q": "Trajet d’un paquet d’un PC vers Internet :",
+   "s": [
+    "PC",
+    "Switch",
+    "Routeur de bordure",
+    "Pare-feu / NAT",
+    "Internet"
+   ],
+   "e": "Le NAT traduit l’adresse privée à la sortie.",
+   "tags": "nat"
+  },
+  {
+   "tech": "net",
+   "t": "dd",
+   "q": "Associe le service à son port :",
+   "p": [
+    [
+     "HTTPS",
+     "443"
+    ],
+    [
+     "SSH",
+     "22"
+    ],
+    [
+     "DNS",
+     "53"
+    ],
+    [
+     "NTP",
+     "123"
+    ]
+   ],
+   "e": "Ports bien connus : 443, 22, 53, 123.",
+   "tags": "ports"
+  },
+  {
+   "tech": "net",
+   "t": "q",
+   "q": "Quelle technique agrège plusieurs liens physiques en un lien logique ?",
+   "o": [
+    "EtherChannel / LACP",
+    "STP",
+    "NAT",
+    "DHCP"
+   ],
+   "a": 0,
+   "e": "LACP regroupe les liens pour plus de débit et de redondance.",
+   "tags": "lacp"
+  },
+  {
+   "tech": "net",
+   "t": "tf",
+   "q": "Le champ TTL d’un paquet IP est décrémenté à chaque routeur traversé.",
+   "a": true,
+   "e": "À 0, le paquet est détruit : cela évite les boucles de routage.",
+   "tags": "ttl"
+  },
+  {
+   "tech": "net",
+   "t": "q",
+   "q": "Quelle commande Cisco affiche la table de routage ?",
+   "o": [
+    "show ip route",
+    "show vlan",
+    "show version",
+    "show mac address-table"
+   ],
+   "a": 0,
+   "e": "show ip route liste les routes connues du routeur.",
+   "tags": "cli"
+  },
+  {
+   "tech": "net",
+   "t": "tf",
+   "q": "BGP échange les routes entre systèmes autonomes.",
+   "a": true,
+   "e": "C’est le protocole de routage d’Internet.",
+   "tags": "bgp"
+  },
+  {
+   "tech": "net",
+   "t": "q",
+   "q": "À quoi sert le marquage DSCP ?",
+   "o": [
+    "Prioriser le trafic (QoS)",
+    "Chiffrer",
+    "Attribuer les VLAN",
+    "Authentifier"
+   ],
+   "a": 0,
+   "e": "DSCP indique la classe de service de chaque paquet.",
+   "tags": "qos"
+  },
+  {
+   "tech": "gws",
+   "t": "q",
+   "q": "Quel outil Google gère les utilisateurs et paramètres d’un domaine ?",
+   "o": [
+    "Console d’administration",
+    "Google Keep",
+    "Chrome Web Store",
+    "YouTube Studio"
+   ],
+   "a": 0,
+   "e": "La Console d’administration (admin.google.com) centralise comptes, OU et règles.",
+   "tags": "admin"
+  },
+  {
+   "tech": "gws",
+   "t": "q",
+   "q": "Quel enregistrement DNS permet de recevoir les e-mails Gmail du domaine ?",
+   "o": [
+    "MX",
+    "A",
+    "TXT",
+    "PTR"
+   ],
+   "a": 0,
+   "e": "Les enregistrements MX désignent les serveurs de messagerie du domaine.",
+   "tags": "dns,gmail"
+  },
+  {
+   "tech": "gws",
+   "t": "tf",
+   "q": "Un Drive partagé appartient à l’équipe et non à un utilisateur.",
+   "a": true,
+   "e": "Les fichiers restent même si un membre quitte l’entreprise.",
+   "tags": "drive"
+  },
+  {
+   "tech": "gws",
+   "t": "q",
+   "q": "Quel protocole standard permet le SSO entre l’IdP et Google ?",
+   "o": [
+    "SAML",
+    "DHCP",
+    "SIP",
+    "RTP"
+   ],
+   "a": 0,
+   "e": "SAML 2.0 : l’IdP authentifie, Google (SP) fait confiance à l’assertion.",
+   "tags": "sso"
+  },
+  {
+   "tech": "gws",
+   "t": "q",
+   "q": "Que synchronise GCDS ?",
+   "o": [
+    "Utilisateurs et groupes de l’AD vers Google",
+    "Fichiers Drive vers l’AD",
+    "Les mots de passe Gmail vers LDAP",
+    "Les agendas vers Exchange"
+   ],
+   "a": 0,
+   "e": "Synchronisation à sens unique : annuaire → Google Workspace.",
+   "tags": "gcds"
+  },
+  {
+   "tech": "gws",
+   "t": "tf",
+   "q": "Un enregistrement Google Meet est stocké dans Google Drive.",
+   "a": true,
+   "e": "Dans le Drive de l’organisateur de la réunion.",
+   "tags": "meet"
+  },
+  {
+   "tech": "gws",
+   "t": "q",
+   "q": "Quelle technologie fait fonctionner Meet dans le navigateur sans plug-in ?",
+   "o": [
+    "WebRTC",
+    "H.323",
+    "TFTP",
+    "SCCP"
+   ],
+   "a": 0,
+   "e": "WebRTC gère audio, vidéo et partage d’écran dans le navigateur.",
+   "tags": "meet"
+  },
+  {
+   "tech": "gws",
+   "t": "q",
+   "q": "Quel outil assure conservation légale et eDiscovery ?",
+   "o": [
+    "Google Vault",
+    "Google Keep",
+    "Google Sites",
+    "Google Maps"
+   ],
+   "a": 0,
+   "e": "Vault conserve et recherche e-mails, chats et fichiers pour les obligations légales.",
+   "tags": "vault"
+  },
+  {
+   "tech": "gws",
+   "t": "tf",
+   "q": "Une règle DLP peut bloquer l’envoi d’un numéro de carte bancaire par e-mail.",
+   "a": true,
+   "e": "La DLP détecte les données sensibles par motifs et applique une action.",
+   "tags": "dlp"
+  },
+  {
+   "tech": "gws",
+   "t": "dd",
+   "q": "Associe le rôle de partage à ses droits :",
+   "p": [
+    [
+     "Lecteur",
+     "Consulter"
+    ],
+    [
+     "Commentateur",
+     "Commenter"
+    ],
+    [
+     "Éditeur",
+     "Modifier et partager"
+    ],
+    [
+     "Propriétaire",
+     "Contrôle total"
+    ]
+   ],
+   "e": "Les rôles Drive vont du moins au plus de droits.",
+   "tags": "drive"
+  },
+  {
+   "tech": "gws",
+   "t": "pa",
+   "q": "Mise en place d’un domaine Workspace :",
+   "s": [
+    "Vérifier le domaine (TXT)",
+    "Configurer les MX",
+    "Créer OU et groupes",
+    "Synchroniser avec GCDS",
+    "Activer le SSO SAML"
+   ],
+   "e": "On prouve d’abord la propriété du domaine, puis on branche mail, annuaire et SSO.",
+   "tags": "admin"
+  },
+  {
+   "tech": "ad",
+   "t": "q",
+   "q": "Quel port utilise le catalogue global (non chiffré) ?",
+   "o": [
+    "3268",
+    "389",
+    "636",
+    "88"
+   ],
+   "a": 0,
+   "e": "3268 = catalogue global ; 3269 en version chiffrée.",
+   "tags": "ad"
+  },
+  {
+   "tech": "ad",
+   "t": "q",
+   "q": "Quel protocole d’authentification est utilisé par défaut dans Active Directory ?",
+   "o": [
+    "Kerberos",
+    "TFTP",
+    "SIP",
+    "RTP"
+   ],
+   "a": 0,
+   "e": "Kerberos, par tickets ; NTLM reste en secours.",
+   "tags": "ad"
+  },
+  {
+   "tech": "ad",
+   "t": "tf",
+   "q": "Il existe cinq rôles FSMO.",
+   "a": true,
+   "e": "Deux au niveau forêt, trois au niveau domaine.",
+   "tags": "ad"
+  },
+  {
+   "tech": "ad",
+   "t": "q",
+   "q": "Quel DC sert de source de temps du domaine ?",
+   "o": [
+    "PDC emulator",
+    "RODC",
+    "Catalogue global",
+    "KCC"
+   ],
+   "a": 0,
+   "e": "Le PDC emulator.",
+   "tags": "ad"
+  },
+  {
+   "tech": "ad",
+   "t": "q",
+   "q": "Quel composant génère la topologie de réplication ?",
+   "o": [
+    "KCC",
+    "GPMC",
+    "DISM",
+    "WSUS"
+   ],
+   "a": 0,
+   "e": "Le Knowledge Consistency Checker.",
+   "tags": "ad"
+  },
+  {
+   "tech": "ad",
+   "t": "tf",
+   "q": "Une GPO peut être liée à un site, un domaine ou une OU.",
+   "a": true,
+   "e": "Ce sont les trois niveaux de liaison.",
+   "tags": "ad"
+  },
+  {
+   "tech": "ad",
+   "t": "pa",
+   "q": "Ouverture de session sur un poste du domaine :",
+   "s": [
+    "Le poste trouve un DC (DNS SRV)",
+    "Demande de TGT au KDC",
+    "Ticket de service",
+    "Accès à la ressource"
+   ],
+   "e": "Le DNS localise le DC, Kerberos délivre les tickets.",
+   "tags": "ad"
+  },
+  {
+   "tech": "ad",
+   "t": "dd",
+   "q": "Associe :",
+   "p": [
+    [
+     "Domaine",
+     "Frontière d’administration"
+    ],
+    [
+     "Forêt",
+     "Frontière de schéma et de sécurité"
+    ],
+    [
+     "Site",
+     "Topologie réseau"
+    ],
+    [
+     "OU",
+     "Délégation et GPO"
+    ]
+   ],
+   "e": "Quatre niveaux d’organisation de l’AD.",
+   "tags": "ad"
+  },
+  {
+   "tech": "exc",
+   "t": "q",
+   "q": "Quel enregistrement DNS désigne le serveur de messagerie entrant ?",
+   "o": [
+    "MX",
+    "PTR",
+    "SRV",
+    "A"
+   ],
+   "a": 0,
+   "e": "MX = Mail eXchanger.",
+   "tags": "exc"
+  },
+  {
+   "tech": "exc",
+   "t": "q",
+   "q": "Que signifie DAG ?",
+   "o": [
+    "Database Availability Group",
+    "Domain Access Gateway",
+    "Directory Auth Group",
+    "Data Archive Gateway"
+   ],
+   "a": 0,
+   "e": "Groupe de haute disponibilité des bases Exchange.",
+   "tags": "exc"
+  },
+  {
+   "tech": "exc",
+   "t": "tf",
+   "q": "Autodiscover simplifie la configuration d’Outlook.",
+   "a": true,
+   "e": "Il fournit automatiquement les paramètres.",
+   "tags": "exc"
+  },
+  {
+   "tech": "exc",
+   "t": "q",
+   "q": "Quel enregistrement TXT liste les serveurs autorisés à envoyer ?",
+   "o": [
+    "SPF",
+    "DKIM",
+    "MX",
+    "PTR"
+   ],
+   "a": 0,
+   "e": "Sender Policy Framework.",
+   "tags": "exc"
+  },
+  {
+   "tech": "exc",
+   "t": "q",
+   "q": "Quel protocole Outlook utilise-t-il vers Exchange ?",
+   "o": [
+    "MAPI/HTTP",
+    "POP3 uniquement",
+    "TFTP",
+    "SIP"
+   ],
+   "a": 0,
+   "e": "MAPI sur HTTPS.",
+   "tags": "exc"
+  },
+  {
+   "tech": "exc",
+   "t": "tf",
+   "q": "DMARC peut demander de rejeter les mails qui échouent SPF et DKIM.",
+   "a": true,
+   "e": "Avec p=reject.",
+   "tags": "exc"
+  },
+  {
+   "tech": "exc",
+   "t": "q",
+   "q": "Quel assistant configure l’hybride Exchange ?",
+   "o": [
+    "HCW",
+    "GPMC",
+    "DISM",
+    "LACP"
+   ],
+   "a": 0,
+   "e": "Hybrid Configuration Wizard.",
+   "tags": "exc"
+  },
+  {
+   "tech": "exc",
+   "t": "pa",
+   "q": "Mail entrant :",
+   "s": [
+    "DNS MX",
+    "Edge Transport / SMTP 25",
+    "Transport Exchange",
+    "Mailbox"
+   ],
+   "e": "Du DNS à la boîte aux lettres.",
+   "tags": "exc"
+  },
+  {
+   "tech": "pki",
+   "t": "q",
+   "q": "Que lie un certificat X.509 ?",
+   "o": [
+    "Une clé publique à une identité",
+    "Une IP à un MAC",
+    "Un VLAN à un port",
+    "Un DN à un trunk"
+   ],
+   "a": 0,
+   "e": "Signé par une CA.",
+   "tags": "pki"
+  },
+  {
+   "tech": "pki",
+   "t": "tf",
+   "q": "La clé privée peut être envoyée à la CA dans la CSR.",
+   "a": false,
+   "e": "Elle ne quitte jamais son propriétaire.",
+   "tags": "pki"
+  },
+  {
+   "tech": "pki",
+   "t": "q",
+   "q": "Pourquoi une Root CA est-elle souvent hors ligne ?",
+   "o": [
+    "Protéger la clé racine",
+    "Économiser la bande passante",
+    "Éviter le DNS",
+    "Être plus rapide"
+   ],
+   "a": 0,
+   "e": "Sa compromission ruine toute la chaîne.",
+   "tags": "pki"
+  },
+  {
+   "tech": "pki",
+   "t": "q",
+   "q": "Quel mécanisme vérifie en ligne la révocation d’un certificat ?",
+   "o": [
+    "OCSP",
+    "DHCP",
+    "LDAP",
+    "STP"
+   ],
+   "a": 0,
+   "e": "Online Certificate Status Protocol.",
+   "tags": "pki"
+  },
+  {
+   "tech": "pki",
+   "t": "q",
+   "q": "Quel champ liste les noms valides d’un certificat ?",
+   "o": [
+    "SAN",
+    "Serial Number",
+    "Issuer",
+    "Key Usage"
+   ],
+   "a": 0,
+   "e": "Subject Alternative Name.",
+   "tags": "pki"
+  },
+  {
+   "tech": "pki",
+   "t": "tf",
+   "q": "Le mTLS authentifie le client et le serveur.",
+   "a": true,
+   "e": "Chaque côté présente un certificat.",
+   "tags": "pki"
+  },
+  {
+   "tech": "pki",
+   "t": "dd",
+   "q": "Associe :",
+   "p": [
+    [
+     "CRL",
+     "Liste de révocation"
+    ],
+    [
+     "CDP",
+     "Où publier la CRL"
+    ],
+    [
+     "AIA",
+     "Où trouver la CA"
+    ],
+    [
+     "HSM",
+     "Protège les clés"
+    ]
+   ],
+   "e": "Révocation et protection des clés.",
+   "tags": "pki"
+  },
+  {
+   "tech": "pki",
+   "t": "pa",
+   "q": "Obtention d’un certificat :",
+   "s": [
+    "Générer clés et CSR",
+    "Soumettre à la CA",
+    "Signature par la CA",
+    "Installer certificat et chaîne"
+   ],
+   "e": "La CSR précède la signature.",
+   "tags": "pki"
+  },
+  {
+   "tech": "win",
+   "t": "q",
+   "q": "Quelle commande vérifie les fichiers système Windows ?",
+   "o": [
+    "sfc /scannow",
+    "ping",
+    "tracert",
+    "nslookup"
+   ],
+   "a": 0,
+   "e": "System File Checker.",
+   "tags": "win"
+  },
+  {
+   "tech": "win",
+   "t": "q",
+   "q": "Quel système de fichiers est standard sur Windows ?",
+   "o": [
+    "NTFS",
+    "ext4",
+    "XFS",
+    "ZFS"
+   ],
+   "a": 0,
+   "e": "NTFS gère les permissions par fichier.",
+   "tags": "win"
+  },
+  {
+   "tech": "win",
+   "t": "tf",
+   "q": "BitLocker chiffre les volumes, souvent avec le TPM.",
+   "a": true,
+   "e": "Le TPM protège la clé.",
+   "tags": "win"
+  },
+  {
+   "tech": "win",
+   "t": "q",
+   "q": "Quel outil répare l’image Windows ?",
+   "o": [
+    "DISM",
+    "GPMC",
+    "LACP",
+    "SSH"
+   ],
+   "a": 0,
+   "e": "Deployment Image Servicing and Management.",
+   "tags": "win"
+  },
+  {
+   "tech": "win",
+   "t": "q",
+   "q": "Où lit-on les journaux d’événements ?",
+   "o": [
+    "Observateur d’événements",
+    "Bloc-notes",
+    "Paint",
+    "Calculatrice"
+   ],
+   "a": 0,
+   "e": "eventvwr.msc.",
+   "tags": "win"
+  },
+  {
+   "tech": "win",
+   "t": "tf",
+   "q": "L’UAC demande une élévation pour les actions administratives.",
+   "a": true,
+   "e": "User Account Control.",
+   "tags": "win"
+  },
+  {
+   "tech": "win",
+   "t": "q",
+   "q": "Quelle commande force l’application des GPO ?",
+   "o": [
+    "gpupdate /force",
+    "ipconfig /all",
+    "chkdsk",
+    "sfc"
+   ],
+   "a": 0,
+   "e": "Elle rafraîchit les stratégies.",
+   "tags": "win"
+  },
+  {
+   "tech": "win",
+   "t": "dd",
+   "q": "Associe :",
+   "p": [
+    [
+     "HKLM",
+     "Registre de la machine"
+    ],
+    [
+     "HKCU",
+     "Registre de l’utilisateur"
+    ],
+    [
+     "services.msc",
+     "Console des services"
+    ],
+    [
+     "Autopilot",
+     "Déploiement automatique"
+    ]
+   ],
+   "e": "Registre, services et déploiement.",
+   "tags": "win"
+  },
+  {
+   "tech": "lin",
+   "t": "q",
+   "q": "Quelle commande change les permissions d’un fichier ?",
+   "o": [
+    "chmod",
+    "chown",
+    "chroot",
+    "chage"
+   ],
+   "a": 0,
+   "e": "chmod modifie les droits rwx.",
+   "tags": "lin"
+  },
+  {
+   "tech": "lin",
+   "t": "q",
+   "q": "Quel répertoire contient la configuration système ?",
+   "o": [
+    "/etc",
+    "/var/log",
+    "/home",
+    "/bin"
+   ],
+   "a": 0,
+   "e": "/etc.",
+   "tags": "lin"
+  },
+  {
+   "tech": "lin",
+   "t": "tf",
+   "q": "root est le super-utilisateur Linux.",
+   "a": true,
+   "e": "UID 0.",
+   "tags": "lin"
+  },
+  {
+   "tech": "lin",
+   "t": "q",
+   "q": "Quelle commande gère les services avec systemd ?",
+   "o": [
+    "systemctl",
+    "netsh",
+    "msiexec",
+    "sc.exe"
+   ],
+   "a": 0,
+   "e": "systemctl start/stop/status.",
+   "tags": "lin"
+  },
+  {
+   "tech": "lin",
+   "t": "q",
+   "q": "Quel port utilise SSH ?",
+   "o": [
+    "22",
+    "23",
+    "443",
+    "3389"
+   ],
+   "a": 0,
+   "e": "22 par défaut.",
+   "tags": "lin"
+  },
+  {
+   "tech": "lin",
+   "t": "q",
+   "q": "Quel outil joint un Linux à l’Active Directory ?",
+   "o": [
+    "realm / SSSD",
+    "GPMC",
+    "WSUS",
+    "DISM"
+   ],
+   "a": 0,
+   "e": "realmd et SSSD.",
+   "tags": "lin"
+  },
+  {
+   "tech": "lin",
+   "t": "tf",
+   "q": "Les permissions rwxr-x--- correspondent à 750.",
+   "a": true,
+   "e": "7 = rwx, 5 = r-x, 0 = ---.",
+   "tags": "lin"
+  },
+  {
+   "tech": "lin",
+   "t": "pa",
+   "q": "Dépannage d’un service :",
+   "s": [
+    "systemctl status",
+    "journalctl",
+    "Corriger la configuration",
+    "systemctl restart",
+    "Vérifier le résultat"
+   ],
+   "e": "Observer, comprendre, corriger, tester.",
+   "tags": "lin"
+  },
+  {
+   "tech": "lan",
+   "t": "q",
+   "q": "Que résout ARP ?",
+   "o": [
+    "IP → MAC",
+    "Nom → IP",
+    "MAC → port",
+    "IP → nom"
+   ],
+   "a": 0,
+   "e": "ARP trouve l’adresse MAC d’une IP du même sous-réseau.",
+   "tags": ""
+  },
+  {
+   "tech": "lan",
+   "t": "q",
+   "q": "Que fait un switch pour une MAC de destination inconnue ?",
+   "o": [
+    "Il inonde tous les ports sauf l’entrée",
+    "Il jette la trame",
+    "Il route la trame",
+    "Il redémarre"
+   ],
+   "a": 0,
+   "e": "Il inonde (flooding) jusqu’à apprendre la MAC.",
+   "tags": ""
+  },
+  {
+   "tech": "lan",
+   "t": "tf",
+   "q": "Un VLAN crée un domaine de diffusion séparé.",
+   "a": true,
+   "e": "Chaque VLAN est un domaine de broadcast distinct.",
+   "tags": ""
+  },
+  {
+   "tech": "lan",
+   "t": "q",
+   "q": "Quel protocole évite les boucles de niveau 2 ?",
+   "o": [
+    "STP",
+    "OSPF",
+    "DHCP",
+    "NAT"
+   ],
+   "a": 0,
+   "e": "Spanning Tree bloque les liens redondants.",
+   "tags": ""
+  },
+  {
+   "tech": "lan",
+   "t": "tf",
+   "q": "EtherChannel agrège plusieurs liens physiques en un lien logique.",
+   "a": true,
+   "e": "Souvent via LACP.",
+   "tags": ""
+  },
+  {
+   "tech": "lan",
+   "t": "q",
+   "q": "Quelle fonction protège d’un faux serveur DHCP ?",
+   "o": [
+    "DHCP snooping",
+    "PoE",
+    "NTP",
+    "LLDP"
+   ],
+   "a": 0,
+   "e": "Seuls les ports de confiance peuvent répondre en DHCP.",
+   "tags": ""
+  },
+  {
+   "tech": "wifi",
+   "t": "q",
+   "q": "Quels canaux 2,4 GHz ne se recouvrent pas ?",
+   "o": [
+    "1, 6 et 11",
+    "1, 2 et 3",
+    "4, 5 et 6",
+    "7, 8 et 9"
+   ],
+   "a": 0,
+   "e": "Trois canaux exploitables sans recouvrement.",
+   "tags": ""
+  },
+  {
+   "tech": "wifi",
+   "t": "q",
+   "q": "Quelle bande Wi-Fi offre la plus grande portée ?",
+   "o": [
+    "2,4 GHz",
+    "5 GHz",
+    "6 GHz",
+    "60 GHz"
+   ],
+   "a": 0,
+   "e": "Les basses fréquences traversent mieux les obstacles.",
+   "tags": ""
+  },
+  {
+   "tech": "wifi",
+   "t": "tf",
+   "q": "Un WLC gère centralement les points d’accès légers.",
+   "a": true,
+   "e": "Via des tunnels CAPWAP.",
+   "tags": ""
+  },
+  {
+   "tech": "wifi",
+   "t": "q",
+   "q": "Quel protocole relie un AP léger à son contrôleur ?",
+   "o": [
+    "CAPWAP",
+    "TFTP",
+    "STP",
+    "LACP"
+   ],
+   "a": 0,
+   "e": "CAPWAP.",
+   "tags": ""
+  },
+  {
+   "tech": "wifi",
+   "t": "q",
+   "q": "Qu’est-ce qu’un rogue AP ?",
+   "o": [
+    "Un point d’accès non autorisé",
+    "Un AP de secours",
+    "Un câble PoE",
+    "Un contrôleur"
+   ],
+   "a": 0,
+   "e": "Il est détecté par le système de sécurité sans fil.",
+   "tags": ""
+  },
+  {
+   "tech": "wifi",
+   "t": "tf",
+   "q": "WPA3 est plus sûr que WPA2.",
+   "a": true,
+   "e": "WPA3 utilise SAE et protège mieux contre les attaques par dictionnaire.",
+   "tags": ""
+  },
+  {
+   "tech": "wan",
+   "t": "q",
+   "q": "Que mesure la latence ?",
+   "o": [
+    "Le temps de trajet d’un paquet",
+    "Le débit",
+    "La taille d’un paquet",
+    "Le nombre de VLAN"
+   ],
+   "a": 0,
+   "e": "Elle s’exprime en millisecondes.",
+   "tags": ""
+  },
+  {
+   "tech": "wan",
+   "t": "tf",
+   "q": "Un SLA est un engagement de service de l’opérateur.",
+   "a": true,
+   "e": "Disponibilité, latence, délais de rétablissement.",
+   "tags": ""
+  },
+  {
+   "tech": "wan",
+   "t": "q",
+   "q": "Quel protocole échange les routes avec l’opérateur ?",
+   "o": [
+    "BGP",
+    "STP",
+    "ARP",
+    "DHCP"
+   ],
+   "a": 0,
+   "e": "BGP entre systèmes autonomes.",
+   "tags": ""
+  },
+  {
+   "tech": "wan",
+   "t": "q",
+   "q": "Que fait un SD-WAN ?",
+   "o": [
+    "Choisit dynamiquement le meilleur lien par application",
+    "Attribue des IP",
+    "Chiffre le Wi-Fi",
+    "Gère les VLAN"
+   ],
+   "a": 0,
+   "e": "Selon latence, perte et gigue.",
+   "tags": ""
+  },
+  {
+   "tech": "wan",
+   "t": "tf",
+   "q": "Une route flottante n’est active que si la route principale disparaît.",
+   "a": true,
+   "e": "Elle a une distance administrative plus haute.",
+   "tags": ""
+  },
+  {
+   "tech": "wan",
+   "t": "q",
+   "q": "Quel protocole négocie les clés IPsec ?",
+   "o": [
+    "IKE",
+    "ARP",
+    "LACP",
+    "NTP"
+   ],
+   "a": 0,
+   "e": "Internet Key Exchange.",
+   "tags": ""
+  }
+ ]
+}
