@@ -8,9 +8,9 @@ import { build } from 'vite';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
-const outDir = path.join(rootDir, 'tech-quest-game');
+const outDir = path.join(rootDir, 'orbital-honeypot-game');
 const publicDir = path.join(rootDir, 'public');
-const zipOutPath = path.join(publicDir, 'tech-quest-game.zip');
+const zipOutPath = path.join(publicDir, 'orbital-honeypot-game.zip');
 
 process.env.NODE_ENV = 'production';
 
@@ -223,7 +223,7 @@ async function buildPortableFolder() {
       minify: 'esbuild',
       lib: {
         entry: path.join(rootDir, 'src/main.tsx'),
-        name: 'TechQuestApp',
+        name: 'OrbitalHoneypotApp',
         formats: ['iife'],
         fileName: () => 'app.js',
       },
@@ -255,12 +255,12 @@ async function buildPortableFolder() {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>Tech Quest – Mission Enquêteur Tech</title>
+    <title>OrbitalHoneypot</title>
     <meta
       name="description"
       content="Jeu éducatif interactif pour maîtriser la visioconférence Cisco, la téléphonie IP, les réseaux LAN/Wi-Fi/WAN, Google Workspace, Active Directory, Exchange, PKI, Windows et Linux."
     />
-    <meta property="og:title" content="Tech Quest – Mission Enquêteur Tech" />
+    <meta property="og:title" content="OrbitalHoneypot" />
     <meta
       property="og:description"
       content="Explore des mondes thématiques, relève des épreuves interactives et deviens expert IT."
@@ -316,16 +316,16 @@ async function buildPortableFolder() {
   }
 
   // Add brief instructions for web hosting and offline usage
-  const readme = `Tech Quest – Mission Enquêteur Tech (Dossier prêt pour mise en ligne)
-=====================================================================
+  const readme = `OrbitalHoneypot (Dossier prêt pour mise en ligne)
+=========================================
 
 1. Mettre le jeu en ligne (hébergement statique) :
-   Déposez tout le contenu de ce dossier ("tech-quest-game") sur votre hébergeur web
+   Déposez tout le contenu de ce dossier ("orbital-honeypot-game") sur votre hébergeur web
    (Netlify Drop, Vercel, GitHub Pages, Cloudflare Pages, OVH, serveur Apache ou Nginx).
    Aucun serveur Node.js ni base de données n'est nécessaire : le point d'entrée est "index.html".
 
 2. Jouer en local / hors-ligne :
-   Ouvrez directement "index.html" dans votre navigateur (ou utilisez le fichier unique "tech-quest-game.html").
+   Ouvrez directement "index.html" dans votre navigateur (ou utilisez le fichier unique "orbital-honeypot-game.html").
 
 (Le fichier questions-db.json est inclus si vous souhaitez importer ou personnaliser votre banque de questions dans Base QCM.)
 Note : En mode statique/hors-ligne, tout le jeu et la base de questions fonctionnent sans serveur. Le mode IA en direct de Mr Ping (questions techniques libres) nécessite le serveur Node.js (server.ts) configuré avec une clé GEMINI_API_KEY côté serveur.
@@ -338,7 +338,7 @@ Note : En mode statique/hors-ligne, tout le jeu et la base de questions fonction
     fs.copyFileSync(promptSrcPath, path.join(outDir, 'prompt-tech-quest.txt'));
   }
 
-  // Build single self-contained downloadable HTML file (public/tech-quest-game.html)
+  // Build single self-contained downloadable HTML file (public/orbital-honeypot-game.html)
   const cssContent = fs.readFileSync(path.join(outDir, 'style.css'), 'utf8').replace(/<\/(style)/gi, '<\\/$1');
   const jsContent = fs.readFileSync(path.join(outDir, 'app.js'), 'utf8').replace(/<\/(script)/gi, '<\\/$1');
   const singleFileHtml = `<!doctype html>
@@ -346,7 +346,7 @@ Note : En mode statique/hors-ligne, tout le jeu et la base de questions fonction
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>Tech Quest – Mission Enquêteur Tech (Hors-ligne)</title>
+    <title>OrbitalHoneypot (Hors-ligne)</title>
     <meta
       name="description"
       content="Jeu éducatif interactif hors ligne pour maîtriser la visioconférence, la téléphonie IP, les réseaux LAN/Wi-Fi/WAN, Google Workspace, Teams, Active Directory, Exchange, PKI, Windows, Linux, Cybersécurité et Cloud."
@@ -363,23 +363,23 @@ ${jsContent}
   </body>
 </html>
 `;
-  const singleHtmlOutPath = path.join(publicDir, 'tech-quest-game.html');
+  const singleHtmlOutPath = path.join(publicDir, 'orbital-honeypot-game.html');
   fs.mkdirSync(publicDir, { recursive: true });
   fs.writeFileSync(singleHtmlOutPath, singleFileHtml, 'utf8');
 
-  // Package the complete tech-quest-game folder into public/tech-quest-game.zip using pure PKZIP 2.0
+  // Package the complete orbital-honeypot-game folder into public/orbital-honeypot-game.zip using pure PKZIP 2.0
   if (fs.existsSync(zipOutPath)) {
     fs.rmSync(zipOutPath);
   }
-  const zipBuffer = buildStandardZip(outDir, 'tech-quest-game');
+  const zipBuffer = buildStandardZip(outDir, 'orbital-honeypot-game');
   verifyZipBuffer(zipBuffer);
   fs.writeFileSync(zipOutPath, zipBuffer);
 
   // Keep dist/ copies in sync if dist already exists
   const distDir = path.join(rootDir, 'dist');
   if (fs.existsSync(distDir)) {
-    fs.writeFileSync(path.join(distDir, 'tech-quest-game.zip'), zipBuffer);
-    fs.writeFileSync(path.join(distDir, 'tech-quest-game.html'), singleFileHtml, 'utf8');
+    fs.writeFileSync(path.join(distDir, 'orbital-honeypot-game.zip'), zipBuffer);
+    fs.writeFileSync(path.join(distDir, 'orbital-honeypot-game.html'), singleFileHtml, 'utf8');
   }
 
   console.log('Portable folder generated at:', outDir);
